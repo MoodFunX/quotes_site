@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить цитату</title>
+</head>
+<body>
+    <h1>Добавить цитату</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить</button>
+    </form>
+
+    <p><a href="{% url 'random_quote' %}">На главную</a></p>
+</body>
+</html>

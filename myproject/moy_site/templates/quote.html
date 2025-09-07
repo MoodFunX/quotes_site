@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Случайная цитата</title>
+</head>
+<body>
+    <h1>Случайная цитата</h1>
+
+   {% if quote %}
+    <blockquote>
+        <p>{{ quote.text }}</p>
+        <footer>Источник: {{ quote.source }}</footer>
+    </blockquote>
+    <p>Просмотров: {{ quote.views }}</p>
+
+    <form action="{% url 'like_quote' quote.id %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">👍 {{ quote.likes }}</button>
+    </form>
+
+    <form action="{% url 'dislike_quote' quote.id %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">👎 {{ quote.dislikes }}</button>
+    </form>
+{% else %}
+    <p>Нет цитат</p>
+{% endif %}
+</body>
+</html>
